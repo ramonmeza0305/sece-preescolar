@@ -1,0 +1,279 @@
+{
+  "entities": {
+    "PractitionerProfile": {
+      "title": "Perfil de Practicante",
+      "description": "Identidad clínica del practicante de psicología que captura expedientes.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID de Firebase Auth del practicante.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Nombre completo del practicante para diferenciar sus capturas y dictámenes.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "institutionalGroup": {
+          "type": "string",
+          "description": "Grupo, semestre o sede clínica del practicante.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Correo electrónico verificado de acceso.",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor de creación del perfil."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor de última actualización."
+        }
+      },
+      "required": ["uid", "fullName", "institutionalGroup", "email", "createdAt", "updatedAt"]
+    },
+    "ClinicalEvaluation": {
+      "title": "Borrador de Evaluación Clínica",
+      "description": "Estado de captura psicométrica e inclusión en progreso por practicante y caso.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID del practicante propietario.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "practitionerFullName": {
+          "type": "string",
+          "description": "Nombre completo del practicante al momento de la captura.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "caseId": {
+          "type": "string",
+          "description": "Identificador del caso preescolar asignado.",
+          "enum": ["case_mateo", "case_sofia", "case_leo"]
+        },
+        "practitionerSlot": {
+          "type": "string",
+          "description": "Perfil de caso asignado.",
+          "enum": ["p1", "p2", "p3"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Estado del borrador.",
+          "enum": ["en_progreso"]
+        },
+        "dollScores": {
+          "type": "object",
+          "description": "Mapa de calificaciones en la Escala de Madurez Social de Edgar Doll."
+        },
+        "ideaScores": {
+          "type": "object",
+          "description": "Mapa de puntuaciones 0-8 de las 12 dimensiones del Inventario IDEA."
+        },
+        "inclusion": {
+          "type": "object",
+          "description": "Campos de diagnóstico diferencial, BAP y ajustes razonables."
+        },
+        "timerSecondsLeft": {
+          "type": "number",
+          "description": "Segundos restantes del temporizador de guardia clínica."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación en servidor."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de última actualización en servidor."
+        }
+      },
+      "required": [
+        "ownerId",
+        "practitionerFullName",
+        "caseId",
+        "practitionerSlot",
+        "status",
+        "dollScores",
+        "ideaScores",
+        "inclusion",
+        "timerSecondsLeft",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditSubmission": {
+      "title": "Dictamen Auditado Inmutable",
+      "description": "Registro auditado y calibrado contra la Clave Maestra por un practicante identificado.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID del practicante que generó el dictamen.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "practitionerFullName": {
+          "type": "string",
+          "description": "Nombre completo del practicante que capturó el caso.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "practitionerEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Correo electrónico del practicante.",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "caseId": {
+          "type": "string",
+          "description": "ID del caso clínico.",
+          "enum": ["case_mateo", "case_sofia", "case_leo"]
+        },
+        "patientName": {
+          "type": "string",
+          "description": "Nombre del caso preescolar.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "description": "Estado terminal del dictamen auditado.",
+          "enum": ["auditado"]
+        },
+        "esMonths": {
+          "type": "number",
+          "description": "Edad Social calculada en meses."
+        },
+        "cs": {
+          "type": "number",
+          "description": "Cociente Social calculado."
+        },
+        "ideaTotal": {
+          "type": "number",
+          "description": "Puntaje total del Inventario IDEA (0-96)."
+        },
+        "calibrationPercent": {
+          "type": "number",
+          "description": "Porcentaje global de calibración frente a Clave Maestra."
+        },
+        "diagnosticCategory": {
+          "type": "string",
+          "description": "Categoría diagnóstica seleccionada.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "elapsedMinutes": {
+          "type": "number",
+          "description": "Campo legado de duración en minutos (0 cuando se evalúa por días)."
+        },
+        "deliveryDaysAssigned": {
+          "type": "number",
+          "description": "Temporalidad de entrega asignada por el supervisor en días."
+        },
+        "dollScores": {
+          "type": "object",
+          "description": "Respuestas de Edgar Doll enviadas."
+        },
+        "ideaScores": {
+          "type": "object",
+          "description": "Puntuaciones de IDEA enviadas."
+        },
+        "inclusion": {
+          "type": "object",
+          "description": "Texto completo de diagnóstico diferencial, BAP y ajustes razonables."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor al auditar."
+        }
+      },
+      "required": [
+        "ownerId",
+        "practitionerFullName",
+        "practitionerEmail",
+        "caseId",
+        "patientName",
+        "status",
+        "esMonths",
+        "cs",
+        "ideaTotal",
+        "calibrationPercent",
+        "diagnosticCategory",
+        "elapsedMinutes",
+        "deliveryDaysAssigned",
+        "dollScores",
+        "ideaScores",
+        "inclusion",
+        "createdAt"
+      ]
+    },
+    "SupervisorConfig": {
+      "title": "Configuración de Supervisión USAER 50",
+      "description": "Temporalidad de entrega en días e indicaciones generales definidas exclusivamente por Psic. Ramón Meza.",
+      "type": "object",
+      "properties": {
+        "deliveryDays": {
+          "type": "number",
+          "description": "Número de días asignados para la entrega de la evaluación clínica (1-365)."
+        },
+        "deliveryNotes": {
+          "type": "string",
+          "description": "Indicaciones breves del supervisor sobre la fecha o forma de entrega.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Correo verificado del supervisor que actualizó la temporalidad.",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal del servidor de última actualización."
+        }
+      },
+      "required": ["deliveryDays", "deliveryNotes", "updatedByEmail", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/practitioners/{uid}": {
+      "schema": { "$ref": "#/entities/PractitionerProfile" },
+      "description": "Perfil privado del practicante autenticado con su nombre completo."
+    },
+    "/evaluations/{evaluationId}": {
+      "schema": { "$ref": "#/entities/ClinicalEvaluation" },
+      "description": "Sesiones de captura clínica en progreso vinculadas a un practicante."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/AuditSubmission" },
+      "description": "Historial de dictámenes auditados para consulta del practicante y supervisión."
+    },
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/SupervisorConfig" },
+      "description": "Parámetros globales de entrega en días definidos exclusivamente por el supervisor."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "SECE-Preescolar: Simulador Clínico de Neurodesarrollo e Inclusión",
+  "description": "Simulador clínico interactivo para entrenamiento en evaluación psicométrica (Escala de Madurez Social de Vineland / Edgar Doll e Inventario IDEA de Ángel Rivière), diagnóstico diferencial y diseño de ajustes razonables en educación preescolar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
